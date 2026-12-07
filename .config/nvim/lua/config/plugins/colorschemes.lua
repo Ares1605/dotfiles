@@ -1,5 +1,19 @@
 return {
     {
+        "vext01/reason-vim-colorscheme",
+        lazy = false,
+        priority = 1000,
+        init = function()
+            vim.api.nvim_create_autocmd("ColorScheme", {
+                group = vim.api.nvim_create_augroup("ReasonHighlights", { clear = true }),
+                pattern = "reason",
+                callback = function()
+                    require("config.reason")()
+                end,
+            })
+        end,
+    },
+    {
         "tjdevries/colorbuddy.nvim",
         commit = "8b968581e5c19d22a861d5f3fe5dbd83394fa681",
         lazy = false,
@@ -7,6 +21,20 @@ return {
         config = function()
             vim.opt.termguicolors = true
             vim.cmd.colorscheme("gruvbuddy")
+        end,
+    },
+    {
+        "junegunn/seoul256.vim",
+        lazy = false,
+        priority = 1000,
+        init = function()
+            vim.api.nvim_create_autocmd("ColorScheme", {
+                group = vim.api.nvim_create_augroup("Seoul256Highlights", { clear = true }),
+                pattern = { "seoul256", "seoul256-light" },
+                callback = function()
+                    require("config.seoul256")()
+                end,
+            })
         end,
     },
     {

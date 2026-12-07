@@ -152,11 +152,13 @@ vim.keymap.set("n", "<leader>C", function()
 
     Snacks.picker.pick({
         items = {
+            generate_colorscheme("Reason", "reason", mode.LIGHT),
             generate_colorscheme("Melange", "melange", mode.DARK),
             generate_colorscheme("Ubaryd", "ubaryd", mode.DARK),
             generate_colorscheme("Retrobox", "retrobox", mode.DARK),
             generate_colorscheme("Ashen", "ashen", mode.DARK),
             generate_colorscheme("Gruvbox Baby", "gruvbox-baby", mode.DARK),
+            generate_colorscheme("Seuol256", "seoul256", mode.DARK),
         },
         focus = "list",
         layout = {
