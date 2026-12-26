@@ -1,7 +1,28 @@
 #!/bin/bash
 set -euo pipefail
 
-profile=$(aws configure list-profiles | fzf)
+profile_cache_filename="$HOME/.cache/aws_profile"
+mkdir -p "$HOME/.cache"
+
+refresh_cache() {
+    local tmp
+    tmp=$(mktemp "${profile_cache_filename}.XXXXXX")
+
+    if aws configure list-profiles > "$tmp" && [[ -s "$tmp" ]]; then
+        mv -f "$tmp" "$profile_cache_filename"
+    else
+        rm -f "$tmp"
+        return 1
+    fi
+}
+
+if [[ -s "$profile_cache_filename" ]]; then
+    refresh_cache </dev/null >/dev/null 2>&1 &
+    profile=$(fzf < "$profile_cache_filename")
+else
+    refresh_cache
+    profile=$(fzf < "$profile_cache_filename")
+fi
 
 region=$(echo $'af-south-1
 ap-east-1

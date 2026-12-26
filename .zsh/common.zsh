@@ -83,7 +83,7 @@ alias light-colors="kitty @ set-colors -a \
     color14=#007197 \
     color15=#3760bf"
 alias reset-colors="kitty @ set-colors -a \
-    foreground=#c0caf5 \
+    foreground=#c1caf5 \
     background=#1a1b26 \
     color0=#15161e \
     color1=#f7768e \
@@ -102,6 +102,11 @@ alias reset-colors="kitty @ set-colors -a \
     color14=#7dcfff \
     color15=#c0caf5"
 
+alias aib="docker build --build-arg HOST_UID=\$(id -u) --build-arg HOST_GID=\$(id -g) -t ai_sbx '$DOTFILES_DIR/ai-sbx/.'"
+alias aic='"$DOTFILES_DIR/scripts/ai-sbx-create.sh"'
+alias air="docker rm ai_sbx"
+alias aiu="docker start -ai ai_sbx"
+alias aid="docker stop ai_sbx"
 
 alias oc="opencode"
 alias ask="opencode --agent ask --model openai/openai/gpt-5.4"

@@ -1,16 +1,49 @@
 {
     "$schema": "https://opencode.ai/config.json",
+    "providers": {
+        "opencode": {
+            "models": {
+                "tinsel-alpha-free": { "disabled": true },
+                "subq-savant-1.4-free": { "disabled": true },
+                "seaglass-alpha-free": { "disabled": true },
+                "tidepool-alpha-free": { "disabled": true },
+                "hy4-flash-free": { "disabled": true },
+                "iceman-free": { "disabled": true },
+                "flint-40b-free": { "disabled": true },
+                "deepseek-v4.1-flash-free": { "disabled": true },
+                "nemotron-3.5-super-vl-free": { "disabled": true },
+                "mimo-v2.6-flash-free": { "disabled": true },
+                "nemotron-3.5-lightning-free": { "disabled": true },
+                "big-pickle": { "disabled": true }
+            }
+        },
+        "ollama": {
+            "settings": {
+                "baseURL": "http://192.168.4.101:11434/v1"
+            },
+            "models": {
+                "qwen3.6:35b": {
+                    "name": "Qwen 3.6 35B (LAN)"
+                }
+            }
+        }
+    },
     "permissions": [
         { "action": "*", "resource": "*", "effect": "ask" },
+        { "action": "question", "resource": "*", "effect": "allow" },
         { "action": "shell", "resource": "*", "effect": "allow" },
         { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "ask" },
+        { "action": "edit", "resource": "~/.local/share/opencode/shell/*", "effect": "allow" },
+        { "action": "external_directory", "resource": "~/.local/share/opencode/shell/*", "effect": "allow" },
         { "action": "glob", "resource": "*", "effect": "allow" },
         { "action": "grep", "resource": "*", "effect": "allow" },
         { "action": "search", "resource": "*", "effect": "allow" },
         { "action": "rg", "resource": "*", "effect": "allow" },
         { "action": "read", "resource": "*", "effect": "allow" },
         { "action": "read_file", "resource": "*", "effect": "allow" },
+        { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "allow" },
         { "action": "todowrite", "resource": "*", "effect": "allow" },
         { "action": "execute", "resource": "*", "effect": "ask" },
         { "action": "grafana_*", "resource": "*", "effect": "allow" },
@@ -22,6 +55,7 @@
             "system": "{file:./prompts/investigator.txt}",
             "permissions": [
                 { "action": "edit", "resource": "*", "effect": "deny" },
+                { "action": "edit", "resource": "~/.local/share/opencode/shell/*", "effect": "allow" },
                 { "action": "shell", "resource": "*", "effect": "allow" }
             ]
         },
@@ -29,7 +63,11 @@
             "mode": "primary",
             "system": "Your job is to answer any questions the user has in a concise and useful manner. Be informational, and format your message cleanly to be easily readable and to the point.",
             "permissions": [
-                { "action": "*", "resource": "*", "effect": "deny" }
+                { "action": "*", "resource": "*", "effect": "deny" },
+                { "action": "question", "resource": "*", "effect": "allow" },
+                { "action": "websearch", "resource": "*", "effect": "allow" },
+                { "action": "external_directory", "resource": "~/.local/share/opencode/shell/*", "effect": "allow" },
+                { "action": "edit", "resource": "~/.local/share/opencode/shell/*", "effect": "allow" }
             ]
         }
     },

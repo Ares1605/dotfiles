@@ -3,7 +3,7 @@ Type=Application
 Name=Calendar
 GenericName=Calendar
 Comment=Calendar TUI in kitty
-Exec=hyprctl dispatch exec "[float;size 750 500;top] kitty --class calcure -e calcure"
+Exec=hyprctl eval "hl.exec_cmd([[kitty --class calcure -e calcure]], { float = true, size = [[750 500]] })"
 TryExec=kitty
 Terminal=false
 Icon=kitty

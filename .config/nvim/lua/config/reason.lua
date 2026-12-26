@@ -9,6 +9,7 @@ local palette = {
 }
 
 local highlights = {
+    Cursor = { fg = palette.background, bg = palette.gray },
     NormalFloat = { fg = palette.foreground, bg = palette.background },
     NormalNC = { link = "Normal" },
     FloatBorder = { fg = palette.gray, bg = palette.background },

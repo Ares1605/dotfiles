@@ -9,3 +9,7 @@
 .claude
 
 .removed_apps
+
+# Local sandbox credentials
+/ai-sbx/gh-app.pem
+/ai-sbx/gh-app.json

@@ -35,6 +35,7 @@
   "reason-vim-colorscheme": { "branch": "master", "commit": "33c90ede1f59d77b42c698112bfb012c60922a07" },
   "seoul256.vim": { "branch": "master", "commit": "0357ff3e44faab66c98bc98dfc89c834e37012da" },
   "snacks.nvim": { "branch": "main", "commit": "882c996cf28183f4d63640de0b4c02ec886d01f2" },
+  "sonokai": { "branch": "master", "commit": "87b181cdf2041bf996d74eb392307bd1b631cdbf" },
   "tender.vim": { "branch": "master", "commit": "b66dc330aff998dff9d44459d84bc1c5f4304fcc" },
   "vim-petra": { "branch": "master", "commit": "c4e3a133c0cd9ed0747515ad5df0d1eab697d263" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },

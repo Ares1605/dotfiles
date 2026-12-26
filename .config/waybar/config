@@ -22,7 +22,7 @@
             "format": "{:%I:%M:%S %p %m/%d/%y}",
             "interval": 1,   
             "tooltip": false,
-            "on-click": "hyprctl dispatch exec \"[float;size 750 500;top] kitty --class calcure -e calcure\""
+            "on-click": "hyprctl eval \"hl.exec_cmd([[kitty --class calcure -e calcure]], { float = true, size = [[750 500]] })\""
         },
         "custom/recording": {
             "interval": 1,
@@ -38,7 +38,7 @@
             "tooltip-format-disconnected": "Error",
             "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
             "tooltip-format-ethernet": "{ifname} 🖧 ",
-            "on-click": "hyprctl dispatch exec \"[float;size 400 400;center] kitty --class nmtui -e nmtui\""
+            "on-click": "hyprctl eval \"hl.exec_cmd([[kitty --class nmtui -e nmtui]], { float = true, size = [[400 400]], center = true })\""
         },
         "bluetooth": {
             "format-on": "󰂯",

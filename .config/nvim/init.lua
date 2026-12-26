@@ -23,6 +23,8 @@ vim.g.maplocalleader = " "
 vim.g.have_nerd_font = true
 vim.o.mouse = "a" -- Enable mouse support for all modes
 vim.o.showmode = false
+-- Use the colorscheme's cursor color in the terminal, preserving cursor shapes.
+vim.opt.guicursor:append("n-v-c-sm:Cursor,i-ci-ve:Cursor,r-cr-o:Cursor")
 
 vim.o.ignorecase = true
 vim.o.smartcase = true
@@ -159,6 +161,9 @@ vim.keymap.set("n", "<leader>C", function()
             generate_colorscheme("Ashen", "ashen", mode.DARK),
             generate_colorscheme("Gruvbox Baby", "gruvbox-baby", mode.DARK),
             generate_colorscheme("Seuol256", "seoul256", mode.DARK),
+            generate_colorscheme("Sonokai Espresso", "sonokai-espresso", mode.DARK),
+            generate_colorscheme("Sonokai Shusia", "sonokai-shusia", mode.DARK),
+            generate_colorscheme("Sonokai Default", "sonokai", mode.DARK),
         },
         focus = "list",
         layout = {
@@ -168,7 +173,7 @@ vim.keymap.set("n", "<leader>C", function()
                 row = 1,
                 col = -1,
                 width = 30,
-                height = 10,
+                height = 11,
                 border = "none",
                 box = "vertical",
                 { win = "input", height = 1, border = false, title = "{title} {live} {flags}", title_pos = "center" },

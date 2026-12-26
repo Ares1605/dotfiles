@@ -1,0 +1,6 @@
+{
+  "colorScheme": "dark",
+  "permissions": {
+    "allow": ["command(*)"]
+  }
+}

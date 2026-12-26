@@ -3,7 +3,7 @@ Type=Application
 Name=Bluetooth Manager
 GenericName=Bluetooth Manager
 Comment=Blue Manager TUI in kitty
-Exec=hyprctl dispatch exec "[float;size 800 550;center] kitty --class "bluetui" -e /usr/bin/env bluetui"
+Exec=hyprctl eval "hl.exec_cmd([[kitty --class bluetui -e /usr/bin/env bluetui]], { float = true, size = [[800 550]], center = true })"
 TryExec=kitty
 Terminal=false
 Icon=kitty

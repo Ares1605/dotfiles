@@ -3,7 +3,7 @@ Type=Application
 Name=Wifi
 GenericName=Wifi Manager
 Comment=Wifi TUI in kitty
-Exec=hyprctl dispatch exec "[float;size 400 400;center] kitty --class "nmtui" -e /usr/bin/env nmtui"
+Exec=hyprctl eval "hl.exec_cmd([[kitty --class nmtui -e /usr/bin/env nmtui]], { float = true, size = [[400 400]], center = true })"
 TryExec=kitty
 Terminal=false
 Icon=kitty

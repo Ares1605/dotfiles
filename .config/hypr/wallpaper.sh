@@ -57,6 +57,8 @@ update_hyprland_colors() {
 
     sed -i "s/col\.inactive_border = .*/col.inactive_border = $inactive_rgba/" "$config_file"
     sed -i "s/col\.active_border = .*/col.active_border = $active_rgba/" "$config_file"
+
+    hyprctl reload >/dev/null 2>&1 || true
 }
 
 
@@ -84,7 +86,7 @@ wall_path="${wall_dir}/${wall_selection}"
 [[ -n "$wall_selection" ]] || exit 1
 awww img "$wall_path" --transition-type any --transition-fps 60 --transition-duration .5
 
-if ! wal --backend "wal" -i "$wall_path" -n; then
+if ! wal --backend "wal" -i "$wall_path" -n && ! wal --backend "colorthief" -i "$wall_path" -n; then
     echo "Error: Failed to generate colors with wal"
     exit 1
 fi
