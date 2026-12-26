@@ -62,6 +62,7 @@ echo ""
 echo "==> Root configuration files"
 create_symlink "$DOTFILES_DIR/.myclirc" "$HOME/.myclirc" ".myclirc"
 create_symlink "$DOTFILES_DIR/.wegorc" "$HOME/.wegorc" ".wegorc"
+create_symlink "$DOTFILES_DIR/.zsh/common.zsh" "$HOME/.zsh/common.zsh" ".common.zsh"
 echo ""
 
 # .config directories
