@@ -4,16 +4,19 @@
   "description": "Global npm packages",
   "dependencies": {
     "@anthropic-ai/claude-code": "*",
-    "@google/gemini-cli": "*",
+    "@electron/asar": "*",
     "@mermaid-js/mermaid-cli": "*",
     "@vtsls/language-server": "*",
     "asciify-image": "*",
+    "basedpyright": "*",
+    "bash-language-server": "*",
     "image-to-ascii-cli": "*",
     "intelephense": "*",
     "neovim": "*",
     "node-gyp": "*",
+    "nopt": "*",
     "pyright": "*",
-    "svelte-language-server": "*",
-    "gh-actions-language-server": "*"
+    "semver": "*",
+    "svelte-language-server": "*"
   }
 }
