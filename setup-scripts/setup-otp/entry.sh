@@ -1,18 +1,23 @@
 #!/bin/bash
+set -euo pipefail
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "Setup AndCLI process started!"
 echo
 
-export_directory=$(mktemp -d) || exit 1
-ente-cli account update --email aresstav04@gmail.com --app auth --dir "$export_directory"
-ente-cli export --emails aresstav04@gmail.com
+# Optionally pass a local account name from `ente account list`.
+account_args=()
+if [[ $# -gt 0 ]]; then
+    account_args=(--account "$1")
+fi
 
-otps=$(cat "$export_directory/ente_auth.txt") || exit 1
+otps=$(ente auth export --plaintext --output - "${account_args[@]}")
 
-read -s -p "Type the password for the vault: " password
+read -r -s -p "Type the password for the vault: " password
+echo
 
-cd $SCRIPT_DIR
+cd "$SCRIPT_DIR"
 python -m venv .venv
 source .venv/bin/activate
 pip install pykeepass
